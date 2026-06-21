@@ -28,8 +28,10 @@ import {
 } from "@mui/icons-material";
 import Logo from "@/components/Logo";
 import { getLoggedInUser, logoutMock, isAuthenticated } from "@/lib/auth";
-import menuItems from "@/lib/menu.json";
+import adminMenu from "@/lib/menu.json";
+import role2 from "@/lib/menu2.json";
 import UserAvatar from "./avatar-1.png";
+import { CircularProgress } from '@mui/material';
 
 // Map JSON string names to actual MUI Icon Components
 const ICON_MAP: Record<string, React.ComponentType<any>> = {
@@ -50,6 +52,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [mobileOpen, setMobileOpen] = useState(false);
   const [systemTime, setSystemTime] = useState("");
   const [checkingAuth, setCheckingAuth] = useState(true);
+  const [menuItems,setmenuItems]=useState<any | null>(null);
 
   // Authentication check & live clock
   useEffect(() => {
@@ -58,7 +61,20 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       return;
     }
 
+    console.log(getLoggedInUser())
+
+    const user = getLoggedInUser()
+
     setCurrentUser(getLoggedInUser());
+    if (user.role){
+      if(user.role == 1){
+        setmenuItems(adminMenu)
+      }
+      else{
+         setmenuItems(role2)
+      }
+
+    }
     setCheckingAuth(false);
 
     const updateTime = () => {
@@ -86,10 +102,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   };
 
   // Determine header page title based on active path
-  const getPageTitle = () => {
-    const currentItem = menuItems.find(item => item.path === pathname);
-    return currentItem ? currentItem.label : "Enterprise Portal";
-  };
+const getPageTitle = () => {
+  if (menuItems.length === 0) {
+    return "Loading";
+  }
+
+  const currentItem = menuItems.find(
+    (item: any) => item.path === pathname
+  );
+
+  return currentItem ? currentItem.label : "Enterprise Portal";
+};
 
   if (checkingAuth || !currentUser) {
     return (
@@ -132,9 +155,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </Box>
 
 
-      {/* Navigation Buttons (JSON-driven) */}
+      {menuItems.length === 0 ? (
+        <Box className="flex items-center justify-center h-[300px]">
+          <Box className="flex flex-col items-center gap-3">
+            <CircularProgress size={36} color="primary" />
+            <Typography variant="body2" color="textSecondary" className="font-medium">
+              Loading menu items...
+            </Typography>
+          </Box>
+        </Box>
+      ) : (
       <Box className="flex-1 p-3 flex flex-col gap-1.5 overflow-y-auto">
-        {menuItems.map((item) => {
+        {menuItems.map((item:any) => {
           const IconComponent = ICON_MAP[item.icon] || DashboardIcon;
           const isActive = pathname === item.path;
 
@@ -175,6 +207,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           );
         })}
       </Box>
+      )}
 
      
 

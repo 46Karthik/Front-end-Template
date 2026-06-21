@@ -1,0 +1,14 @@
+[
+  {
+    "id": "overview",
+    "label": "Dashboard",
+    "path": "/dashboard",
+    "icon": "DashboardIcon"
+  },
+  {
+    "id": "customers",
+    "label": "Customers",
+    "path": "/dashboard/customers",
+    "icon": "PeopleIcon"
+  }
+]
