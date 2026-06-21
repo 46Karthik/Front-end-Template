@@ -1,0 +1,20 @@
+[
+  {
+    "id": "overview",
+    "label": "Dashboard",
+    "path": "/dashboard",
+    "icon": "DashboardIcon"
+  },
+  {
+    "id": "users",
+    "label": "Users",
+    "path": "/dashboard/user",
+    "icon": "PeopleIcon"
+  },
+  {
+    "id": "customers",
+    "label": "Customers",
+    "path": "/dashboard/customers",
+    "icon": "PeopleIcon"
+  }
+]
